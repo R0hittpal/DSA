@@ -3,19 +3,15 @@ class Solution:
         
         def solve1(i,nums):
             n = len(nums)
-            dp=[-1]*(n)
-            def solve(i, arr):
-                if i < 0:
-                    return 0
-                if dp[i]!=-1:
-                    return dp[i]
-
-                pick = arr[i] + solve(i-2, arr)
-                not_pick = solve(i-1, arr)
-
-                dp[i]= max(pick, not_pick)
-                return dp[i]
-            return solve(n-1,nums)
+            dp=[0]*(n)
+            dp[0]=nums[0]
+            for i in range(1,n):
+                pick=nums[i]
+                if i>1:
+                    pick+=dp[i-2]
+                notpick=dp[i-1]
+                dp[i]=max(pick,notpick)
+            return dp[n-1]
 
         n=len(nums)
 

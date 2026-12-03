@@ -1,31 +1,22 @@
 class Solution:
     def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
-        answer=[]
-        current=[]
-        def backtrack(index, remaining_target):
-            if remaining_target==0:
-                answer.append(current.copy())
+        ans=[]
+        path=[]
+        def solve(ind,path,remaining_target):
+            if remaining_target==target:
+                ans.append(path.copy())
                 return
-            if index == len(candidates):
+            if ind==len(candidates) or remaining_target>target:
                 return
-            # If current candidate can fit into remaining target, pick it.
-            if candidates[index] <= remaining_target:
-                current.append(candidates[index])
- 
-                # Stay at same index because the same candidate can be reused.
-                backtrack(index, remaining_target - candidates[index])
- 
-                # Remove last picked element before trying another possibility.
-                current.pop()
-            else:
-                # If candidate is greater than remaining target, it cannot be picked.
-                pass
- 
-            # Skip current candidate and move to the next index.
-            backtrack(index + 1, remaining_target)
- 
-        # Start exploring combinations from index 0.
-        backtrack(0, target)
- 
-        return answer
+            path.append(candidates[ind])
+            solve(ind,path,remaining_target+candidates[ind])
+            path.pop()
+            solve(ind+1,path,remaining_target)
+        solve(0,path,0)
+        return ans
+
+
+
+       
+        
  

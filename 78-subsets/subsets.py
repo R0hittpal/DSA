@@ -1,13 +1,18 @@
 class Solution:
     def subsets(self, nums: list[int]) -> list[list[int]]:
+        n=len(nums)
         ans=[]
         path=[]
-        def sets(index):
+        def solve(ind,path,nums):
             ans.append(path.copy())
-            for i in range(index,len(nums)):
+            for i in range(ind,n):
+                
                 path.append(nums[i])
-                sets(i+1)
+                solve(i+1,path,nums)
                 path.pop()
-        sets(0)
-        return ans        
+        solve(0,path,nums)
+        return ans
+
+
+
         

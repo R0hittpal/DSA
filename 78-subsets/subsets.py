@@ -4,15 +4,14 @@ class Solution:
         ans=[]
         path=[]
         def solve(ind):
-            ans.append(path.copy())
-            for i in range(ind,n):
-                
-                path.append(nums[i])
-                solve(i+1)
-                path.pop()
+            if ind==len(nums):
+                ans.append(path.copy())
+                return
+            path.append(nums[ind])
+            solve(ind+1)
+            path.pop()
+            solve(ind+1)
         solve(0)
         return ans
-
-
 
         

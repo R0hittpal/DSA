@@ -3,15 +3,13 @@ class Solution:
         nums.sort()
         ans=[]
         path=[]
-        def backtrack(index):
+        def solve(ind):
             ans.append(path.copy())
-            for i in range(index,len(nums)):
-
-                if i>index and nums[i]==nums[i-1]:
+            for i in range(ind,len(nums)):
+                if i>ind and nums[i]==nums[i-1]:
                     continue
                 path.append(nums[i])
-                backtrack(i+1)
+                solve(i+1)
                 path.pop()
-        backtrack(0)
+        solve(0)
         return ans
-        

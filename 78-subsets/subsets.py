@@ -3,14 +3,14 @@ class Solution:
         n=len(nums)
         ans=[]
         path=[]
-        def solve(ind,path,nums):
+        def solve(ind):
             ans.append(path.copy())
             for i in range(ind,n):
                 
                 path.append(nums[i])
-                solve(i+1,path,nums)
+                solve(i+1)
                 path.pop()
-        solve(0,path,nums)
+        solve(0)
         return ans
 
 

@@ -1,26 +1,35 @@
 class Solution:
-    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
-        lst=[]
-        left=0
-        right=0
-        while left<len(nums1) and right<len(nums2):
-            if nums1[left]<nums2[right]:
-                lst.append(nums1[left])
-                left+=1
+    def findMedianSortedArrays(self, nums1: list[int], nums2: list[int]) -> float:
+    
+
+        if len(nums1) > len(nums2):
+            nums1, nums2 = nums2, nums1
+
+        n = len(nums1)
+        m = len(nums2)
+
+        low, high = 0, n
+
+        while low <= high:
+
+            cut1 = (low + high) // 2
+            cut2 = (n + m + 1) // 2 - cut1
+
+            l1 = float('-inf') if cut1 == 0 else nums1[cut1 - 1]
+            l2 = float('-inf') if cut2 == 0 else nums2[cut2 - 1]
+
+            r1 = float('inf') if cut1 == n else nums1[cut1]
+            r2 = float('inf') if cut2 == m else nums2[cut2]
+
+            if l1 <= r2 and l2 <= r1:
+
+                if (n + m) % 2 == 0:
+                    return (max(l1, l2) + min(r1, r2)) / 2
+
+                return max(l1, l2)
+
+            elif l1 > r2:
+                high = cut1 - 1
+
             else:
-                lst.append(nums2[right])
-                right+=1
-        while left<len(nums1):
-            lst.append(nums1[left])
-            left+=1
-        while right<len(nums2):
-            lst.append(nums2[right])
-            right+=1
-
-
-        if len(lst)%2==0:
-            return  (lst[len(lst)//2]+lst[(len(lst)//2)-1])/2
-        else:
-            return lst[len(lst)//2]
-
-        
+                low = cut1 + 1

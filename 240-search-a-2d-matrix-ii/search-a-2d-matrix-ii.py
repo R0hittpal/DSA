@@ -1,9 +1,8 @@
 class Solution:
     def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
-        n=len(matrix)
-        m=len(matrix[0])-1
         row=0
-        col=m
+        n=len(matrix)
+        col=len(matrix[0])-1
         while row<n and col>=0:
             if matrix[row][col]==target:
                 return True
@@ -12,3 +11,4 @@ class Solution:
             else:
                 row+=1
         return False
+        

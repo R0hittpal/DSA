@@ -1,6 +1,7 @@
 class Solution:
     def maxmum(self,mat,mid,n):
         last=-1
+        index=0
         for i in range(n):
             if mat[i][mid]>last:
                 last=mat[i][mid]

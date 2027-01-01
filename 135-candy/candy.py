@@ -1,20 +1,23 @@
 class Solution:
     def candy(self, ratings: list[int]) -> int:
+        sumi=1
+        i=1
         n=len(ratings)
-        left=[1]*n
-        right=[1]*n
-        for i in range(1,n):
-            if ratings[i]>ratings[i-1]:
-                left[i]=left[i-1]+1
-            
-        for i in range(n-2,-1,-1):
-            if ratings[i]>ratings[i+1]:
-                right[i]=right[i+1]+1
-            
-        total=0
-        for i in range(n):
-            total+=max(left[i],right[i])
-        return total
-
-
-        
+        while i<n:
+            if ratings[i]==ratings[i-1]:
+                sumi+=1
+                i+=1
+                continue
+            peak=1
+            while i<n and ratings[i]>ratings[i-1]:
+                peak+=1
+                sumi+=peak
+                i+=1
+            down=1
+            while i<n and ratings[i]<ratings[i-1]:
+                sumi+=down
+                i+=1
+                down+=1
+            if down >peak:
+                sumi+=(down-peak)
+        return sumi
